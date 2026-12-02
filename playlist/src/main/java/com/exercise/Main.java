@@ -33,11 +33,17 @@ public class Main {
                     titolo = input.nextLine();
                     System.out.println("Inserire l'autore");
                     autore = input.nextLine();
-                    do {
-                        System.out.println("Inserire la durata");
-                        durata = Integer.parseInt(input.nextLine());
-                    } while(durata < 0);
-
+                    boolean valido = false;
+                    while ( ! valido ) {
+                        try {
+                            System.out.println("Inserire la durata");
+                            durata = Integer.parseInt(input.nextLine());
+                            if ( durata > 0 )
+                                valido = true;
+                        } catch(Exception e) {
+                            System.out.println("Inserire un dato numerico intero");
+                        }
+                    } 
                     playlist.addSong(titolo, autore, durata);
                     break;
             
